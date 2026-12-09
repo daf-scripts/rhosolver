@@ -1,0 +1,13 @@
+[package]
+name = "ec"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Short Weierstrass curve points over a prime field: Jacobian and affine group law, scalar multiplication."
+
+[dependencies]
+fe = { path = "../fe" }
+
+[lints]
+workspace = true

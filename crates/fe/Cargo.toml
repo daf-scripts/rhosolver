@@ -1,0 +1,10 @@
+[package]
+name = "fe"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Fixed-limb prime-field arithmetic in the Montgomery domain."
+
+[lints]
+workspace = true

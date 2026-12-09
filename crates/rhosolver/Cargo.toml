@@ -1,0 +1,19 @@
+[package]
+name = "rhosolver"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Recovers the scalar k behind an elliptic-curve public key K = k*G: input document, validation, order derivation, Pohlig-Hellman, and the rhosolver binary."
+
+[dependencies]
+clap = { workspace = true }
+ec = { path = "../ec" }
+fe = { path = "../fe" }
+rho = { path = "../rho" }
+serde = { workspace = true }
+serde_json = { workspace = true }
+thiserror = { workspace = true }
+
+[lints]
+workspace = true

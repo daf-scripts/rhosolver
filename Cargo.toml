@@ -1,0 +1,49 @@
+# rhosolver -- a Pollard-rho solver for elliptic-curve discrete logarithms.
+#
+#   crates/fe          fixed-limb prime-field arithmetic, Montgomery domain
+#   crates/ec          elliptic-curve points: Jacobian arithmetic, scalar mul
+#   crates/rho         the walk engine: batched walks, distinguished points
+#   crates/rhosolver   the input document, validation, order derivation,
+#                      Pohlig-Hellman, and the `rhosolver` binary
+[workspace]
+members = ["crates/*"]
+resolver = "3"
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+license = "Unlicense"
+publish = false
+
+[workspace.dependencies]
+clap = { version = "4", default-features = false, features = [
+  "derive",
+  "error-context",
+  "help",
+  "std",
+  "usage",
+] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+missing_docs = "warn"
+
+[workspace.lints.clippy]
+pedantic = { level = "warn", priority = -1 }
+too_many_lines = "allow"
+# The engine hands its problem context around as flat argument lists and
+# keeps a few wide closure types and flag structs on purpose.
+too_many_arguments = "allow"
+type_complexity = "allow"
+struct_excessive_bools = "allow"
+
+[profile.release]
+# The hot path crosses crates (fe -> ec -> rho): one codegen unit and full
+# LTO let it inline.
+lto = true
+codegen-units = 1
+overflow-checks = true
+strip = true
